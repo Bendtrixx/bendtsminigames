@@ -22,6 +22,9 @@ section{padding:60px 0}.heading{text-align:center;margin-bottom:30px}.heading h2
 .feature strong{display:block;margin:10px 0 5px}.join{text-align:center;padding:38px 20px;border-radius:22px;border:1px solid #347ba366;background:linear-gradient(120deg,#123b5a,#17263c)}.join h2{margin:0 0 10px}.join p{color:var(--muted);margin:0 0 20px}
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#e5f7ff;color:#071521;padding:10px 16px;border-radius:10px;font-weight:800;opacity:0;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.game{cursor:pointer;position:relative}.game:focus-visible{outline:2px solid var(--blue);outline-offset:4px}.game:after{content:'Details ansehen →';display:block;color:var(--blue);font-size:12px;font-weight:800;margin-top:15px}
+dialog{width:min(520px,calc(100% - 30px));border:1px solid #38516f;border-radius:20px;padding:0;background:#111e32;color:#f5f8ff;box-shadow:0 25px 100px #000b}
+dialog::backdrop{background:#020611c9;backdrop-filter:blur(5px)}.modal-inner{padding:27px}.modal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}.modal-icon{font-size:42px}.modal-close{border:1px solid var(--line);background:#ffffff0b;color:white;border-radius:10px;padding:7px 11px;font-size:18px;cursor:pointer}.modal-inner h2{font:700 29px 'Space Grotesk';margin:8px 0}.modal-inner p{color:var(--muted)}.mode-info{padding:14px;background:#ffffff08;border:1px solid var(--line);border-radius:12px;margin:18px 0}.modal-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:700px){.links{display:none}.games,.features{grid-template-columns:1fr 1fr}.hero{padding:65px 0 45px}.server{flex-direction:column;align-items:flex-start}.server button{width:100%}}
 @media(max-width:460px){.games,.features{grid-template-columns:1fr}h1{letter-spacing:-1px}}
 </style>
@@ -32,13 +35,13 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <section class="hero"><div class="wrap"><div class="tag">✦ Dein Minecraft-Min igame-Netzwerk</div><h1>Mehr als nur<br><span>ein Minigame.</span></h1><p class="lead">Spiele mit Freunden, meistere abwechslungsreiche Herausforderungen und werde Teil der Bendts-Min igames-Community!</p><div class="actions"><a class="btn" href="#spiele">Spiele entdecken ↓</a><a class="btn ghost" href="https://discord.gg/PRfGYHX9eH" target="_blank" rel="noopener">Discord Community</a></div>
 <div class="server"><div><div class="small">Minecraft Java · Server-IP</div><div class="ip">bendtsminigames.giize.com</div><div class="status">● Serveradresse bereit</div></div><button class="btn copy">⧉ IP kopieren</button></div></div></section>
 <section id="spiele"><div class="wrap"><div class="heading"><h2>Finde dein nächstes Spiel</h2><p>Action, Abwechslung und spannende Runden.</p></div><div class="games">
-<article class="game"><div class="emoji">🕵️</div><h3>Minecraft Murder</h3><p>Finde den Mörder und überlebe die Runde!</p></article>
-<article class="game"><div class="emoji">⚔️</div><h3>Speed UHC</h3><p>Sammle Ressourcen und kämpfe ums Überleben.</p></article>
-<article class="game"><div class="emoji">🔥</div><h3>All vs All</h3><p>Jeder gegen jeden – zeig, was du draufhast.</p></article>
-<article class="game"><div class="emoji">🥊</div><h3>Duels</h3><p>Fordere andere zum direkten Duell heraus.</p></article>
-<article class="game"><div class="emoji">☁️</div><h3>SkyWars</h3><p>Kämpfe auf Inseln und sichere dir den Sieg.</p></article>
-<article class="game"><div class="emoji">🔨</div><h3>Mace Roulette</h3><p>Stell dich dem besonderen Mace-Kampf.</p></article>
-<article class="game"><div class="emoji">🎲</div><h3>Random Item Battle</h3><p>Zufällige Items machen jeden Kampf anders.</p></article>
+<article class="game" role="button" tabindex="0" data-mode="0" aria-label="Details zu Minecraft Murder anzeigen"><div class="emoji">🕵️</div><h3>Minecraft Murder</h3><p>Finde den Mörder und überlebe die Runde!</p></article>
+<article class="game" role="button" tabindex="0" data-mode="1" aria-label="Details zu Speed UHC anzeigen"><div class="emoji">⚔️</div><h3>Speed UHC</h3><p>Sammle Ressourcen und kämpfe ums Überleben.</p></article>
+<article class="game" role="button" tabindex="0" data-mode="2" aria-label="Details zu All vs All anzeigen"><div class="emoji">🔥</div><h3>All vs All</h3><p>Jeder gegen jeden – zeig, was du draufhast.</p></article>
+<article class="game" role="button" tabindex="0" data-mode="3" aria-label="Details zu Duels anzeigen"><div class="emoji">🥊</div><h3>Duels</h3><p>Fordere andere zum direkten Duell heraus.</p></article>
+<article class="game" role="button" tabindex="0" data-mode="4" aria-label="Details zu SkyWars anzeigen"><div class="emoji">☁️</div><h3>SkyWars</h3><p>Kämpfe auf Inseln und sichere dir den Sieg.</p></article>
+<article class="game" role="button" tabindex="0" data-mode="5" aria-label="Details zu Mace Roulette anzeigen"><div class="emoji">🔨</div><h3>Mace Roulette</h3><p>Stell dich dem besonderen Mace-Kampf.</p></article>
+<article class="game" role="button" tabindex="0" data-mode="6" aria-label="Details zu Random Item Battle anzeigen"><div class="emoji">🎲</div><h3>Random Item Battle</h3><p>Zufällige Items machen jeden Kampf anders.</p></article>
 </div></div></section>
 <section id="features"><div class="wrap"><div class="heading"><h2>Gemeinsam macht's mehr Spaß</h2><p>Das erwartet dich auf Bendts Minigames.</p></div><div class="features">
 <div class="feature"><div class="emoji">👥</div><strong>Freunde & Parties</strong><p>Verwalte Freunde und starte gemeinsam in die nächste Runde.</p></div>
@@ -48,10 +51,19 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <section id="join"><div class="wrap"><div class="join"><h2>Bereit für deine nächste Runde?</h2><p>Öffne Minecraft Java und füge unsere Server-IP hinzu.</p><div class="actions"><button class="btn copy">⧉ Server-IP kopieren</button><a class="btn ghost" href="https://discord.gg/PRfGYHX9eH" target="_blank" rel="noopener">Discord beitreten ↗</a></div></div></div></section>
 </main>
 <footer><div class="wrap foot"><span>© <span id="year"></span> Bendts Minigames · Made for the community</span><span>Minecraft ist eine Marke von Mojang Studios. Keine offizielle Verbindung.</span></div></footer>
+<dialog id="modeDialog" aria-labelledby="modeTitle"><div class="modal-inner"><div class="modal-top"><div><div class="modal-icon" id="modeIcon">🎮</div><h2 id="modeTitle">Spielmodus</h2></div><button class="modal-close" id="closeMode" aria-label="Schließen">✕</button></div><p id="modeDescription"></p><div class="mode-info" id="modeTags"></div><div class="modal-actions"><button class="btn copy" id="modalCopy">⧉ Server-IP kopieren</button><button class="btn ghost" id="closeModeBottom">Zurück zur Übersicht</button></div></div></dialog>
 <div class="toast" id="toast">Server-IP kopiert!</div>
 <script>
 const ip='bendtsminigames.giize.com',toast=document.getElementById('toast');
 document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ip);toast.textContent='Server-IP kopiert!'}catch(e){toast.textContent='Server-IP: '+ip}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}));
 document.getElementById('year').textContent=new Date().getFullYear();
+const modeData=[["Minecraft Murder","🕵️","Finde heraus, wer der Mörder ist! Als Unschuldiger sammelst du Hinweise und versuchst zu überleben. Als Detektiv schützt du die anderen – und der Mörder versucht, unentdeckt zu bleiben.","Rollen · Beobachten · Überleben"],["Speed UHC","⚔️","Sammle in kurzer Zeit wichtige Ressourcen, stelle deine Ausrüstung zusammen und kämpfe gegen die anderen Spieler. Wer clever und schnell ist, hat die besten Chancen!","Schnelles Mining · Ausrüstung · PvP"],["All vs All","🔥","Hier kämpft jeder gegen jeden. Zeig dein Können im direkten Kampf, bleib in Bewegung und werde der letzte Spieler auf dem Feld!","Free-for-all · PvP · Jeder gegen jeden"],["Duels","🥊","Fordere einen anderen Spieler zu einem direkten Duell heraus. Trainiere deine Skills und beweise, wer im 1-gegen-1 die Nase vorn hat.","1 gegen 1 · Skill · Herausforderung"],["SkyWars","☁️","Starte auf deiner eigenen Insel, öffne Kisten, sammle Ausrüstung und wage dich zu den anderen Inseln. Am Ende kann es nur einen Sieger geben!","Inseln · Loot · PvP"],["Mace Roulette","🔨","Ein besonderer Kampfmodus rund um die Mace. Bleib aufmerksam, nutze den richtigen Moment und versuche, deine Gegner auszuspielen!","Mace · Timing · Kampf"],["Random Item Battle","🎲","Lass dich überraschen: Zufällige Items bringen Abwechslung in jeden Kampf. Passe deine Strategie spontan an und mach das Beste aus deinem Loadout!","Zufalls-Items · Strategie · Action"]];
+const modeDialog=document.getElementById('modeDialog');
+function openMode(card){const m=modeData[Number(card.dataset.mode)];if(!m)return;document.getElementById('modeIcon').textContent=m[1];document.getElementById('modeTitle').textContent=m[0];document.getElementById('modeDescription').textContent=m[2];document.getElementById('modeTags').textContent=m[3];modeDialog.showModal();}
+document.querySelectorAll('.game[data-mode]').forEach(card=>{card.addEventListener('click',()=>openMode(card));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openMode(card);}})});
+document.getElementById('closeMode').addEventListener('click',()=>modeDialog.close());
+document.getElementById('closeModeBottom').addEventListener('click',()=>modeDialog.close());
+modeDialog.addEventListener('click',e=>{if(e.target===modeDialog)modeDialog.close()});
+document.getElementById('modalCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ip);toast.textContent='Server-IP kopiert!'}catch(e){toast.textContent='Server-IP: '+ip}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)});
 </script>
 </body></html>
