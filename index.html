@@ -1,38 +1,57 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bendts Mini Games</title>
-    <style>
-        body {
-            background: #101827;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 60px 20px;
-        }
-        h1 {
-            color: #38bdf8;
-            font-size: 42px;
-        }
-        .button {
-            display: inline-block;
-            background: #0284c7;
-            color: white;
-            padding: 15px 25px;
-            border-radius: 12px;
-            text-decoration: none;
-            margin: 10px;
-        }
-    </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090e1b">
+<meta name="description" content="Bendts Minigames – Minecraft-Minispiele, Action und Community.">
+<title>Bendts Minigames</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#090e1b;--panel:#121e31;--line:#26364d;--blue:#55c5ff;--muted:#a4b2c8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 0,#153454 0,transparent 42%),var(--bg);color:#f5f8ff;font-family:'DM Sans',sans-serif;line-height:1.6}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;background:#090e1bdd;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}
+nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font:700 19px 'Space Grotesk'}.brand span,h1 span{color:var(--blue)}.links{display:flex;gap:25px;color:var(--muted);font-size:14px}
+.btn{border:0;border-radius:12px;padding:12px 18px;background:linear-gradient(120deg,#38aaf2,#62dfdc);color:#061321;font-weight:800;cursor:pointer;display:inline-block}.ghost{background:#ffffff0d;color:white;border:1px solid var(--line)}
+.hero{text-align:center;padding:90px 0 65px}.tag{color:#a7e4ff;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+h1,h2,h3{font-family:'Space Grotesk';line-height:1.15}h1{font-size:clamp(43px,8vw,76px);letter-spacing:-3px;margin:18px 0}h1 span{background:linear-gradient(90deg,#55c5ff,#78eee1);background-clip:text;-webkit-background-clip:text;color:transparent}
+.lead{max-width:620px;margin:0 auto 25px;color:var(--muted);font-size:18px}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.server{max-width:590px;margin:45px auto 0;padding:18px 22px;background:#121e31;border:1px solid var(--line);border-radius:17px;display:flex;align-items:center;justify-content:space-between;gap:15px;text-align:left}.small{font-size:11px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}.ip{font:700 17px 'Space Grotesk'}.status{font-size:12px;color:#a6f2c5}
+section{padding:60px 0}.heading{text-align:center;margin-bottom:30px}.heading h2{font-size:clamp(29px,4vw,40px);margin:0 0 8px}.heading p,.game p,.feature p{color:var(--muted);margin:0}
+.games,.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.game,.feature{background:linear-gradient(145deg,#17263c,#101a2b);border:1px solid var(--line);border-radius:17px;padding:22px;transition:.2s}.game:hover{transform:translateY(-4px);border-color:#55c5ff88}.emoji{font-size:27px;margin-bottom:10px}.game h3{margin:0 0 7px}.game p,.feature p{font-size:14px}
+.feature strong{display:block;margin:10px 0 5px}.join{text-align:center;padding:38px 20px;border-radius:22px;border:1px solid #347ba366;background:linear-gradient(120deg,#123b5a,#17263c)}.join h2{margin:0 0 10px}.join p{color:var(--muted);margin:0 0 20px}
+footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#e5f7ff;color:#071521;padding:10px 16px;border-radius:10px;font-weight:800;opacity:0;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.links{display:none}.games,.features{grid-template-columns:1fr 1fr}.hero{padding:65px 0 45px}.server{flex-direction:column;align-items:flex-start}.server button{width:100%}}
+@media(max-width:460px){.games,.features{grid-template-columns:1fr}h1{letter-spacing:-1px}}
+</style>
 </head>
 <body>
-    <h1>🎮 Bendts Mini Games</h1>
-    <p>Willkommen auf meiner Gaming-Website!</p>
-
-    <a class="button" href="#">Spiele entdecken</a>
-    <a class="button" href="#">Über mich</a>
-</body>
-</html>
+<header><div class="wrap"><nav><a class="brand" href="#">BENDTS <span>MINIGAMES</span></a><div class="links"><a href="#spiele">Minigames</a><a href="#features">Features</a><a href="#join">Beitreten</a></div><a class="btn" href="#join">Jetzt spielen ↗</a></nav></div></header>
+<main>
+<section class="hero"><div class="wrap"><div class="tag">✦ Dein Minecraft-Min igame-Netzwerk</div><h1>Mehr als nur<br><span>ein Minigame.</span></h1><p class="lead">Spiele mit Freunden, meistere abwechslungsreiche Herausforderungen und werde Teil der Bendts-Min igames-Community!</p><div class="actions"><a class="btn" href="#spiele">Spiele entdecken ↓</a><a class="btn ghost" href="https://discord.gg/PRfGYHX9eH" target="_blank" rel="noopener">Discord Community</a></div>
+<div class="server"><div><div class="small">Minecraft Java · Server-IP</div><div class="ip">bendtsminigames.giize.com</div><div class="status">● Serveradresse bereit</div></div><button class="btn copy">⧉ IP kopieren</button></div></div></section>
+<section id="spiele"><div class="wrap"><div class="heading"><h2>Finde dein nächstes Spiel</h2><p>Action, Abwechslung und spannende Runden.</p></div><div class="games">
+<article class="game"><div class="emoji">🕵️</div><h3>Minecraft Murder</h3><p>Finde den Mörder und überlebe die Runde!</p></article>
+<article class="game"><div class="emoji">⚔️</div><h3>Speed UHC</h3><p>Sammle Ressourcen und kämpfe ums Überleben.</p></article>
+<article class="game"><div class="emoji">🔥</div><h3>All vs All</h3><p>Jeder gegen jeden – zeig, was du draufhast.</p></article>
+<article class="game"><div class="emoji">🥊</div><h3>Duels</h3><p>Fordere andere zum direkten Duell heraus.</p></article>
+<article class="game"><div class="emoji">☁️</div><h3>SkyWars</h3><p>Kämpfe auf Inseln und sichere dir den Sieg.</p></article>
+<article class="game"><div class="emoji">🔨</div><h3>Mace Roulette</h3><p>Stell dich dem besonderen Mace-Kampf.</p></article>
+<article class="game"><div class="emoji">🎲</div><h3>Random Item Battle</h3><p>Zufällige Items machen jeden Kampf anders.</p></article>
+</div></div></section>
+<section id="features"><div class="wrap"><div class="heading"><h2>Gemeinsam macht's mehr Spaß</h2><p>Das erwartet dich auf Bendts Minigames.</p></div><div class="features">
+<div class="feature"><div class="emoji">👥</div><strong>Freunde & Parties</strong><p>Verwalte Freunde und starte gemeinsam in die nächste Runde.</p></div>
+<div class="feature"><div class="emoji">🏆</div><strong>Events & Challenges</strong><p>Sei bei besonderen Aktionen mit der Community dabei.</p></div>
+<div class="feature"><div class="emoji">💎</div><strong>Faire Chancen</strong><p>Kein Pay-to-Win – Können und Einsatz zählen.</p></div>
+</div></div></section>
+<section id="join"><div class="wrap"><div class="join"><h2>Bereit für deine nächste Runde?</h2><p>Öffne Minecraft Java und füge unsere Server-IP hinzu.</p><div class="actions"><button class="btn copy">⧉ Server-IP kopieren</button><a class="btn ghost" href="https://discord.gg/PRfGYHX9eH" target="_blank" rel="noopener">Discord beitreten ↗</a></div></div></div></section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> Bendts Minigames · Made for the community</span><span>Minecraft ist eine Marke von Mojang Studios. Keine offizielle Verbindung.</span></div></footer>
+<div class="toast" id="toast">Server-IP kopiert!</div>
+<script>
+const ip='bendtsminigames.giize.com',toast=document.getElementById('toast');
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ip);toast.textContent='Server-IP kopiert!'}catch(e){toast.textContent='Server-IP: '+ip}toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200)}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
