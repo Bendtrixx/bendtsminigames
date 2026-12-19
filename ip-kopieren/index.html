@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090d">
+  <title>IP kopieren – Bendts Minigames</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#07090d;color:#f4f6f7;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;cursor:pointer;user-select:none}
+    main{text-align:center;width:min(680px,100%);padding:56px 28px;border:1px solid #293342;border-radius:22px;background:linear-gradient(145deg,#151d28,#0b0f15);transition:transform .18s,border-color .18s}
+    body:active main{transform:scale(.99);border-color:#aab7c8}
+    .icon{font-size:52px;margin-bottom:16px}
+    h1{font-size:clamp(32px,7vw,54px);letter-spacing:-2px;margin:0 0 12px}
+    p{color:#aab4c2;margin:0 0 24px}
+    .ip{display:inline-block;padding:13px 20px;border:1px solid #3a4657;border-radius:12px;background:#090d13;font-size:clamp(17px,4vw,23px);font-weight:750;letter-spacing:.2px}
+    .hint{display:block;margin-top:22px;font-size:13px;color:#8995a5}
+    #toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,14px);padding:12px 18px;border-radius:10px;background:#e8edf5;color:#080b10;font-weight:800;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
+    #toast.show{opacity:1;transform:translate(-50%,0)}
+  </style>
+</head>
+<body>
+  <main aria-label="Klicken, um die Minecraft-Server-IP zu kopieren">
+    <div class="icon">⧉</div>
+    <h1>IP kopieren</h1>
+    <p>Klicke irgendwo auf diese Seite, um die Server-IP zu kopieren.</p>
+    <div class="ip">bendtsminigames.giize.com</div>
+    <span class="hint">Ein Klick – und du kannst Minecraft beitreten.</span>
+  </main>
+  <div id="toast" role="status" aria-live="polite">Server-IP kopiert!</div>
+  <script>
+    const ip = 'bendtsminigames.giize.com';
+    const toast = document.getElementById('toast');
+    let hideTimer;
+    async function copyIp() {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(ip);
+        } else {
+          const field = document.createElement('textarea');
+          field.value = ip;
+          field.style.position = 'fixed';
+          field.style.opacity = '0';
+          document.body.appendChild(field);
+          field.select();
+          const copied = document.execCommand('copy');
+          field.remove();
+          if (!copied) throw new Error('Kopieren nicht möglich');
+        }
+        toast.textContent = 'Server-IP kopiert!';
+      } catch (error) {
+        toast.textContent = 'Kopieren nicht möglich – IP markieren: ' + ip;
+      }
+      toast.classList.add('show');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+    document.addEventListener('click', copyIp);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        copyIp();
+      }
+    });
+  </script>
+</body>
+</html>
