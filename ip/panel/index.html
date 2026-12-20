@@ -33,12 +33,12 @@
         <button id="login-button" class="primary" type="submit">Sicher anmelden</button>
         <div id="login-message" class="message" role="alert" aria-live="polite"></div>
       </form>
-      <p class="hint">Dein Passwort wird zur Prüfung direkt über HTTPS an Cloudflare gesendet und nicht auf GitHub gespeichert.</p>
+      <p class="hint">Das Passwort wird ausschließlich über HTTPS an Cloudflare zur Prüfung gesendet. Es befindet sich nicht im GitHub-Quellcode.</p>
     </section>
 
     <section id="dashboard" class="hidden">
       <div class="headrow">
-        <div><div class="eyebrow">Geschützter Bereich</div><h1>Adminpanel</h1><p>Du bist angemeldet. Die folgenden Verwaltungsfunktionen benötigen noch eigene Backend-Endpunkte.</p></div>
+        <div><div class="eyebrow">Geschützter Bereich</div><h1>Adminpanel</h1><p>Deine Sitzung wurde vom Server bestätigt. Verwaltungsfunktionen benötigen jeweils eigene geschützte Backend-Endpunkte.</p></div>
         <button id="logout" class="secondary" type="button">Abmelden</button>
       </div>
       <div class="grid">
@@ -61,7 +61,6 @@
       const password = document.getElementById("password");
       const loginButton = document.getElementById("login-button");
       const loginMessage = document.getElementById("login-message");
-      const dashboardMessage = document.getElementById("dashboard-message");
       let sessionToken = null;
 
       function showDashboard() {
@@ -70,10 +69,22 @@
         password.value = "";
       }
 
-      function showLogin() {
+      function showLogin(message = "") {
         sessionToken = null;
         dashboard.classList.add("hidden");
         loginSection.classList.remove("hidden");
+        loginMessage.textContent = message;
+      }
+
+      async function verifySession(token) {
+        const response = await fetch(API + "/me", {
+          method: "GET",
+          mode: "cors",
+          credentials: "omit",
+          headers: { "Authorization": "Bearer " + token }
+        });
+        if (!response.ok) throw new Error("Die Sitzung konnte nicht bestätigt werden.");
+        return true;
       }
 
       form.addEventListener("submit", async event => {
@@ -82,20 +93,22 @@
         loginButton.disabled = true;
         loginButton.textContent = "Prüfe Anmeldung …";
         try {
-          const result = await fetch(API + "/login", {
+          const response = await fetch(API + "/login", {
             method: "POST",
             mode: "cors",
             credentials: "omit",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ password: password.value })
           });
-          const data = await result.json();
-          if (!result.ok || !data.success || typeof data.token !== "string") {
+          const data = await response.json();
+          if (!response.ok || !data.success || typeof data.token !== "string") {
             throw new Error("Anmeldung fehlgeschlagen. Bitte Passwort prüfen.");
           }
+          await verifySession(data.token);
           sessionToken = data.token;
           showDashboard();
         } catch (error) {
+          password.value = "";
           loginMessage.textContent = error.message || "Verbindung fehlgeschlagen. Bitte später erneut versuchen.";
         } finally {
           loginButton.disabled = false;
@@ -103,13 +116,14 @@
         }
       });
 
-      document.getElementById("logout").addEventListener("click", async () => {
-        sessionToken = null;
-        showLogin();
-        loginMessage.textContent = "Du wurdest abgemeldet.";
+      document.getElementById("logout").addEventListener("click", () => {
+        // This API uses short-lived stateless tokens; clearing memory logs out this browser.
+        // The token itself expires on the server after its configured lifetime.
+        showLogin("Du wurdest auf diesem Gerät abgemeldet.");
       });
 
-      // Token is held only in memory: refreshing or closing the page requires a new login.
+      // The bearer token exists only in this page's memory, never localStorage/sessionStorage.
+      // Reloading or closing the page therefore requires another login.
     })();
   </script>
 </body>
