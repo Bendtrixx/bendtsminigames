@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Adminpanel – Bendts Minigames</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#26334b;--text:#edf3ff;--muted:#9aabc6;--accent:#70a5ff;--warn:#ffd27a}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#17294a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+    main{width:min(920px,calc(100% - 32px));margin:64px auto}.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#70a5ff,#8a72ed);display:grid;place-items:center;font-weight:900;color:#071020}
+    .eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.top strong{display:block;font-size:17px}
+    h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 12px;letter-spacing:-.04em}p{color:var(--muted);margin:0}
+    .intro{max-width:680px;margin-bottom:28px}.notice{border:1px solid #735b2b;background:#2b2416;border-radius:16px;padding:18px 20px;margin:26px 0}.notice strong{display:flex;align-items:center;gap:9px;color:var(--warn);margin-bottom:6px}.notice p{color:#e4d5b5}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:24px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.tile h2{font-size:16px;margin:0 0 5px}.tile p{font-size:14px}.tag{display:inline-block;margin-top:14px;padding:4px 9px;border-radius:99px;background:#202b40;color:#aabbd6;font-size:12px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}a{color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:11px;padding:10px 15px;background:#121d30}a:hover{border-color:var(--accent)}.back{background:transparent}
+    footer{margin-top:42px;color:#71819d;font-size:13px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="top"><div class="mark">B</div><div><div class="eyebrow">Bendts Minigames</div><strong>Verwaltungsbereich</strong></div></div>
+    <section class="intro">
+      <h1>Adminpanel</h1>
+      <p>Der Verwaltungsbereich ist vorbereitet. Die geschützte Anmeldung und die Verbindung zu echten Verwaltungsdaten sind noch nicht eingerichtet.</p>
+    </section>
+    <section class="notice" role="status">
+      <strong>⚠ Noch nicht aktiviert</strong>
+      <p>Diese GitHub-Pages-Seite ist öffentlich erreichbar. Deshalb gibt es hier bewusst kein Passwortfeld und keine scheinbare Anmeldung: Ein Login, das nur im Browser geprüft wird, könnte umgangen werden. Trage hier keine Passwörter, IP-Adressen oder anderen privaten Daten ein.</p>
+    </section>
+    <section class="grid" aria-label="Geplante Bereiche">
+      <article class="tile"><h2>Spielerverwaltung</h2><p>Spielerübersicht und Moderationsfunktionen.</p><span class="tag">Backend erforderlich</span></article>
+      <article class="tile"><h2>IP-Verwaltung</h2><p>Geschützte Verwaltung sensibler Netzwerkdaten.</p><span class="tag">Backend erforderlich</span></article>
+      <article class="tile"><h2>Website-Einstellungen</h2><p>Konfiguration und Status der Minigames-Seite.</p><span class="tag">Backend erforderlich</span></article>
+    </section>
+    <div class="actions"><a class="back" href="/">← Zur Website</a><a href="https://github.com/Bendtrixx/bendtsminigames">Repository auf GitHub</a></div>
+    <footer>Adminpanel · Bendts Minigames</footer>
+  </main>
+</body>
+</html>
