@@ -1,130 +1,73 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="referrer" content="no-referrer">
-  <title>Adminpanel – Bendts Minigames</title>
-  <style>
-    :root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#26334b;--text:#edf3ff;--muted:#9aabc6;--accent:#70a5ff;--danger:#ff9b9b}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#17294a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-    main{width:min(920px,calc(100% - 32px));margin:64px auto}.top{display:flex;align-items:center;gap:12px;margin-bottom:32px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#70a5ff,#8a72ed);display:grid;place-items:center;font-weight:900;color:#071020}
-    .eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.top strong{display:block;font-size:17px}
-    h1{font-size:clamp(30px,5vw,44px);line-height:1.08;margin:0 0 10px;letter-spacing:-.04em}h2{font-size:18px;margin:0 0 8px}p{color:var(--muted);margin:0}
-    .card{background:rgba(17,26,43,.96);border:1px solid var(--line);border-radius:18px;padding:24px;max-width:520px;box-shadow:0 18px 60px #0005}
-    label{display:block;margin:20px 0 7px;font-size:14px;color:#cbd7eb}input{width:100%;border:1px solid var(--line);border-radius:11px;background:#080f1d;color:var(--text);padding:13px 14px;font:inherit;outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #70a5ff22}
-    button{border:0;border-radius:11px;background:linear-gradient(135deg,#70a5ff,#8a72ed);color:#071020;font-weight:800;font:inherit;padding:12px 17px;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.primary{width:100%;margin-top:16px}.secondary{background:#1b2940;color:var(--text);border:1px solid var(--line)}
-    .message{min-height:24px;margin-top:12px;font-size:14px;color:var(--danger)}.hint{font-size:13px;margin-top:16px}.hidden{display:none!important}
-    .headrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}.tile{background:#0b1424;border:1px solid var(--line);border-radius:14px;padding:18px}.tag{display:inline-block;margin-top:14px;padding:4px 9px;border-radius:99px;background:#202b40;color:#aabbd6;font-size:12px}
-    footer{margin-top:40px;color:#71819d;font-size:13px}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Adminpanel – Bendts Minigames</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#0b0b0b;--line:#252525;--text:#f5f5f5;--muted:#999;--accent:#fff;--danger:#ff7777}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{width:min(920px,calc(100% - 32px));margin:0 auto;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:36px 0}
+.top{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:28px}
+.mark{width:42px;height:42px;border-radius:12px;background:#fff;color:#000;display:grid;place-items:center;font-weight:900}
+.eyebrow{color:#aaa;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.top strong{display:block;font-size:16px}
+h1{font-size:clamp(29px,5vw,40px);line-height:1.1;margin:0 0 10px;letter-spacing:-.04em}h2{font-size:18px;margin:0 0 8px}p{color:var(--muted);margin:0}
+#login{width:min(420px,100%);margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 20px 70px #000}
+label{display:block;margin:22px 0 7px;font-size:14px;color:#ddd}
+input{width:100%;border:1px solid #333;border-radius:9px;background:#050505;color:#fff;padding:13px 14px;font:inherit;outline:none}
+input:focus{border-color:#aaa;box-shadow:0 0 0 3px #ffffff12}
+button{border:1px solid #fff;border-radius:9px;background:#fff;color:#000;font-weight:750;font:inherit;padding:12px 17px;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}.primary{width:100%;margin-top:16px}.secondary{background:#111;color:#fff;border-color:#444}
+.message{min-height:24px;margin-top:12px;font-size:14px;color:var(--danger)}.hint{font-size:12px;margin-top:16px}.hidden{display:none!important}
+#dashboard{width:100%}.headrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.tile{background:#090909;border:1px solid var(--line);border-radius:12px;padding:18px}
+.tag{display:inline-block;margin-top:14px;padding:4px 9px;border-radius:99px;background:#191919;color:#bbb;font-size:12px}
+footer{text-align:center;margin-top:30px;color:#666;font-size:12px}
+@media(max-width:480px){.card{padding:23px}main{padding:24px 0}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="top"><div class="mark">B</div><div><div class="eyebrow">Bendts Minigames</div><strong>Verwaltungsbereich</strong></div></div>
-
-    <section id="login" class="card">
-      <h1>Admin-Login</h1>
-      <p>Melde dich mit dem Admin-Passwort an.</p>
-      <form id="login-form">
-        <label for="password">Admin-Passwort</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
-        <button id="login-button" class="primary" type="submit">Sicher anmelden</button>
-        <div id="login-message" class="message" role="alert" aria-live="polite"></div>
-      </form>
-      <p class="hint">Das Passwort wird ausschließlich über HTTPS an Cloudflare zur Prüfung gesendet. Es befindet sich nicht im GitHub-Quellcode.</p>
-    </section>
-
-    <section id="dashboard" class="hidden">
-      <div class="headrow">
-        <div><div class="eyebrow">Geschützter Bereich</div><h1>Adminpanel</h1><p>Deine Sitzung wurde vom Server bestätigt. Verwaltungsfunktionen benötigen jeweils eigene geschützte Backend-Endpunkte.</p></div>
-        <button id="logout" class="secondary" type="button">Abmelden</button>
-      </div>
-      <div class="grid">
-        <article class="tile"><h2>Spielerverwaltung</h2><p>Spielerübersicht und Moderationsfunktionen.</p><span class="tag">Noch nicht angebunden</span></article>
-        <article class="tile"><h2>IP-Verwaltung</h2><p>Geschützte Verwaltung sensibler Netzwerkdaten.</p><span class="tag">Noch nicht angebunden</span></article>
-        <article class="tile"><h2>Website-Einstellungen</h2><p>Konfiguration und Status der Minigames-Seite.</p><span class="tag">Noch nicht angebunden</span></article>
-      </div>
-      <div id="dashboard-message" class="message" role="status"></div>
-    </section>
-    <footer>Adminpanel · Bendts Minigames</footer>
-  </main>
-
-  <script>
-    (() => {
-      "use strict";
-      const API = "https://bendts-admin-api.xboxlo976.workers.dev";
-      const loginSection = document.getElementById("login");
-      const dashboard = document.getElementById("dashboard");
-      const form = document.getElementById("login-form");
-      const password = document.getElementById("password");
-      const loginButton = document.getElementById("login-button");
-      const loginMessage = document.getElementById("login-message");
-      let sessionToken = null;
-
-      function showDashboard() {
-        loginSection.classList.add("hidden");
-        dashboard.classList.remove("hidden");
-        password.value = "";
-      }
-
-      function showLogin(message = "") {
-        sessionToken = null;
-        dashboard.classList.add("hidden");
-        loginSection.classList.remove("hidden");
-        loginMessage.textContent = message;
-      }
-
-      async function verifySession(token) {
-        const response = await fetch(API + "/me", {
-          method: "GET",
-          mode: "cors",
-          credentials: "omit",
-          headers: { "Authorization": "Bearer " + token }
-        });
-        if (!response.ok) throw new Error("Die Sitzung konnte nicht bestätigt werden.");
-        return true;
-      }
-
-      form.addEventListener("submit", async event => {
-        event.preventDefault();
-        loginMessage.textContent = "";
-        loginButton.disabled = true;
-        loginButton.textContent = "Prüfe Anmeldung …";
-        try {
-          const response = await fetch(API + "/login", {
-            method: "POST",
-            mode: "cors",
-            credentials: "omit",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ password: password.value })
-          });
-          const data = await response.json();
-          if (!response.ok || !data.success || typeof data.token !== "string") {
-            throw new Error("Anmeldung fehlgeschlagen. Bitte Passwort prüfen.");
-          }
-          await verifySession(data.token);
-          sessionToken = data.token;
-          showDashboard();
-        } catch (error) {
-          password.value = "";
-          loginMessage.textContent = error.message || "Verbindung fehlgeschlagen. Bitte später erneut versuchen.";
-        } finally {
-          loginButton.disabled = false;
-          loginButton.textContent = "Sicher anmelden";
-        }
-      });
-
-      document.getElementById("logout").addEventListener("click", () => {
-        // This API uses short-lived stateless tokens; clearing memory logs out this browser.
-        // The token itself expires on the server after its configured lifetime.
-        showLogin("Du wurdest auf diesem Gerät abgemeldet.");
-      });
-
-      // The bearer token exists only in this page's memory, never localStorage/sessionStorage.
-      // Reloading or closing the page therefore requires another login.
-    })();
-  </script>
-</body>
-</html>
+<main>
+<header class="top"><div class="mark">B</div><div><div class="eyebrow">Bendts Minigames</div><strong>Verwaltungsbereich</strong></div></header>
+<section id="login" class="card">
+<h1>Admin-Login</h1><p>Melde dich mit dem Admin-Passwort an.</p>
+<form id="login-form">
+<label for="password">Admin-Passwort</label>
+<input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+<button id="login-button" class="primary" type="submit">Sicher anmelden</button>
+<div id="login-message" class="message" role="alert" aria-live="polite"></div>
+</form>
+<p class="hint">Dein Passwort wird über HTTPS an Cloudflare zur Prüfung gesendet und nicht im GitHub-Code gespeichert.</p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="headrow"><div><div class="eyebrow">Geschützter Bereich</div><h1>Adminpanel</h1><p>Deine Sitzung wurde vom Server bestätigt. Die Verwaltungsfunktionen müssen noch angebunden werden.</p></div><button id="logout" class="secondary" type="button">Abmelden</button></div>
+<div class="grid">
+<article class="tile"><h2>Spielerverwaltung</h2><p>Spielerübersicht und Moderationsfunktionen.</p><span class="tag">Noch nicht angebunden</span></article>
+<article class="tile"><h2>IP-Verwaltung</h2><p>Geschützte Verwaltung sensibler Netzwerkdaten.</p><span class="tag">Noch nicht angebunden</span></article>
+<article class="tile"><h2>Website-Einstellungen</h2><p>Konfiguration und Status der Minigames-Seite.</p><span class="tag">Noch nicht angebunden</span></article>
+</div><div id="dashboard-message" class="message" role="status"></div>
+</section>
+<footer>Adminpanel · Bendts Minigames</footer>
+</main>
+<script>
+(()=>{"use strict";
+const API="https://bendts-admin-api.xboxlo976.workers.dev";
+const loginSection=document.getElementById("login"),dashboard=document.getElementById("dashboard"),form=document.getElementById("login-form"),password=document.getElementById("password"),loginButton=document.getElementById("login-button"),loginMessage=document.getElementById("login-message");
+let sessionToken=null;
+function showDashboard(){loginSection.classList.add("hidden");dashboard.classList.remove("hidden");password.value=""}
+function showLogin(message=""){sessionToken=null;dashboard.classList.add("hidden");loginSection.classList.remove("hidden");loginMessage.textContent=message}
+async function verifySession(token){const response=await fetch(API+"/me",{method:"GET",mode:"cors",credentials:"omit",headers:{"Authorization":"Bearer "+token}});if(!response.ok)throw new Error("Die Sitzung konnte nicht bestätigt werden.")}
+form.addEventListener("submit",async event=>{event.preventDefault();loginMessage.textContent="";loginButton.disabled=true;loginButton.textContent="Prüfe Anmeldung …";try{
+const response=await fetch(API+"/login",{method:"POST",mode:"cors",credentials:"omit",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:password.value})});
+const data=await response.json();if(!response.ok||!data.success||typeof data.token!=="string")throw new Error("Anmeldung fehlgeschlagen. Bitte Passwort prüfen.");
+await verifySession(data.token);sessionToken=data.token;showDashboard();
+}catch(error){password.value="";loginMessage.textContent=error.message||"Verbindung fehlgeschlagen. Bitte später erneut versuchen."}
+finally{loginButton.disabled=false;loginButton.textContent="Sicher anmelden"}});
+document.getElementById("logout").addEventListener("click",()=>showLogin("Du wurdest auf diesem Gerät abgemeldet."));
+// Token remains in memory only; reload requires a new login. It expires server-side after 15 minutes.
+})();
+</script>
+</body></html>
